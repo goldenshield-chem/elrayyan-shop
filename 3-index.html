@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#c8102e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="محل الريان">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>محل الريان - حسابات المحل</title>
+<style>
+:root{--red:#c8102e;--red-dark:#9c0c23;--bg:#f6f6f8;--card:#ffffff;--ink:#1c1c22;--muted:#777;--line:#eee;--green:#0f8a3d;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:76px;}
+header{background:linear-gradient(180deg,var(--red),var(--red-dark));color:#fff;padding:14px 16px 16px;box-shadow:0 2px 8px rgba(0,0,0,.18);position:sticky;top:0;z-index:20;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:44px;height:44px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 2px 5px rgba(0,0,0,.2);}
+.brand h1{margin:0;font-size:20px;font-weight:700;}
+.brand small{display:block;font-size:12px;opacity:.9;font-weight:400;}
+#dateLine{font-size:12px;opacity:.9;margin-top:6px;}
+main{padding:12px;}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07);border:1px solid var(--line);}
+.card h2{margin:0 0 10px;font-size:16px;color:var(--red);display:flex;align-items:center;gap:6px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;}
+.stat .v{font-size:20px;font-weight:700;color:var(--red);}
+.stat .l{font-size:12px;color:var(--muted);margin-top:2px;}
+.stat.big{grid-column:1/3;background:linear-gradient(135deg,#fff,#fff5f6);border-color:#f3c6cd;}
+.stat.big .v{font-size:24px;color:var(--green);}
+label{display:block;font-size:13px;margin:8px 0 4px;color:#444;}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid #ddd;border-radius:10px;font-size:16px;font-family:inherit;background:#fff;}
+input:focus,select:focus,textarea:focus{border-color:var(--red);outline:none;}
+button{font-family:inherit;cursor:pointer;border:none;border-radius:10px;font-size:15px;}
+.btn{display:block;width:100%;padding:13px;background:var(--red);color:#fff;font-weight:700;margin-top:12px;font-size:16px;}
+.btn:active{background:var(--red-dark);}
+.btn.light{background:#fff;color:var(--red);border:1.5px solid var(--red);}
+.btn.gray{background:#eee;color:#333;}
+.btn.green{background:var(--green);color:#fff;}
+.row{display:flex;gap:8px;}
+.row>*{flex:1;}
+.list-item{display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid var(--line);gap:8px;}
+.list-item:last-child{border-bottom:none;}
+.list-item .info{flex:1;min-width:0;}
+.list-item .name{font-weight:600;font-size:15px;}
+.list-item .sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.icon-btn{background:#f5f5f5;border-radius:8px;padding:7px 10px;font-size:14px;color:#333;white-space:nowrap;}
+.icon-btn.del{color:var(--red);}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:14px 4px;}
+nav{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #e5e5e5;display:flex;z-index:30;box-shadow:0 -2px 10px rgba(0,0,0,.06);}
+nav button{flex:1;background:none;padding:8px 2px 10px;font-size:11px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;}
+nav button .ic{font-size:20px;}
+nav button.active{color:var(--red);font-weight:700;}
+.screen{display:none;}
+.screen.active{display:block;animation:fade .15s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+#toast{position:fixed;bottom:86px;right:50%;transform:translateX(50%);background:#222;color:#fff;padding:11px 18px;border-radius:24px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50;white-space:nowrap;}
+.chk{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:15px;}
+.chk input{width:20px;height:20px;accent-color:var(--red);}
+.chk .p{margin-right:auto;color:var(--red);font-weight:700;font-size:14px;}
+textarea{min-height:150px;resize:vertical;font-size:14px;line-height:1.7;}
+.total-row{display:flex;justify-content:space-between;font-weight:700;padding:10px 4px;font-size:15px;color:var(--red);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);}
+th{color:var(--muted);font-weight:600;font-size:12px;}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin-top:8px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">🏪</div>
+    <div>
+      <h1>محل الريان</h1>
+      <small>حسابات المحل: أصناف، مبيعات، مصاريف، أرباح</small>
+    </div>
+  </div>
+  <div id="dateLine"></div>
+</header>
+
+<main>
+
+<!-- ========== HOME ========== -->
+<section class="screen active" id="scr-home">
+  <div class="card">
+    <h2>📊 ملخص النهاردة</h2>
+    <div class="grid2">
+      <div class="stat"><div class="v" id="h-todaySales">0</div><div class="l">مبيعات اليوم (جنيه)</div></div>
+      <div class="stat"><div class="v" id="h-todayProfit">0</div><div class="l">ربح اليوم (جنيه)</div></div>
+      <div class="stat"><div class="v" id="h-monthSales">0</div><div class="l">مبيعات الشهر (جنيه)</div></div>
+      <div class="stat"><div class="v" id="h-monthProfit">0</div><div class="l">ربح الشهر (جنيه)</div></div>
+      <div class="stat big"><div class="v" id="h-net">0</div><div class="l">صافي ربح الشهر بعد المصاريف (جنيه)</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>⚡ إجراءات سريعة</h2>
+    <button class="btn" onclick="go('sale')">🧾 تسجيل بيع جديد</button>
+    <button class="btn light" onclick="go('items')">📦 إضافة صنف جديد</button>
+    <button class="btn light" onclick="go('pricelist')">📋 قائمة أسعار وعروض للواتساب</button>
+    <button class="btn light" onclick="go('expenses')">💸 تسجيل مصروف</button>
+  </div>
+  <div class="card">
+    <h2>💾 النسخ الاحتياطي</h2>
+    <div class="note">البيانات بتتحفظ على الموبايل ده بس. خد نسخة احتياطية كل فترة عشان ماتضيعش لو المتصفح اتمسح.</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn gray" style="margin-top:0" onclick="backupNow()">⬇️ حفظ نسخة</button>
+      <button class="btn gray" style="margin-top:0" onclick="document.getElementById('restoreFile').click()">⬆️ استرجاع</button>
+    </div>
+    <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreNow(this)">
+  </div>
+</section>
+
+<!-- ========== ITEMS ========== -->
+<section class="screen" id="scr-items">
+  <div class="card">
+    <h2 id="itemFormTitle">📦 إضافة صنف</h2>
+    <label>اسم الصنف</label>
+    <input id="it-name" placeholder="مثال: مناديل سهول 550 منديل">
+    <div class="row">
+      <div><label>سعر الشراء (جملة)</label><input id="it-buy" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+      <div><label>سعر البيع</label><input id="it-sell" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+    </div>
+    <div class="row">
+      <div><label>القسم</label><select id="it-cat"></select></div>
+      <div><label>الماركة (اختياري)</label><input id="it-brand" list="brandList" placeholder="مثال: أوكسي"><datalist id="brandList"></datalist></div>
+    </div>
+    <button class="btn" id="it-save" onclick="saveItem()">حفظ الصنف</button>
+    <button class="btn gray" id="it-cancel" style="display:none" onclick="resetItemForm()">إلغاء التعديل</button>
+  </div>
+  <div class="card">
+    <h2>🗂️ الأقسام</h2>
+    <div class="row">
+      <input id="cat-new" placeholder="قسم جديد..." style="flex:1">
+      <button class="btn" style="margin-top:0;flex:0 0 90px;padding:11px" onclick="addCat()">إضافة</button>
+    </div>
+    <div id="catsList"></div>
+  </div>
+  <div class="card">
+    <h2>📦 الأصناف المسجلة (<span id="itemsCount">0</span>)</h2>
+    <input id="itemSearch" placeholder="🔍 ابحث عن صنف..." oninput="renderItems()" style="margin-bottom:6px">
+    <div id="itemsList"></div>
+  </div>
+</section>
+
+<!-- ========== SALES ========== -->
+<section class="screen" id="scr-sale">
+  <div class="card">
+    <h2>🧾 تسجيل بيع</h2>
+    <div class="row">
+      <div><label>القسم</label><select id="s-fcat" onchange="renderSaleForm()"><option value="">كل الأقسام</option></select></div>
+      <div><label>الماركة</label><select id="s-fbrand" onchange="renderSaleForm()"><option value="">كل الماركات</option></select></div>
+    </div>
+    <label>الصنف</label>
+    <select id="s-item" onchange="saleItemPicked()"><option value="">اختار صنف...</option></select>
+    <div class="row">
+      <div><label>الكمية</label><input id="s-qty" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+      <div><label>سعر البيع للقطعة</label><input id="s-price" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+    </div>
+    <label>التاريخ</label>
+    <input id="s-date" type="date">
+    <button class="btn" onclick="addSale()">تسجيل البيع</button>
+  </div>
+  <div class="card">
+    <h2>🧾 مبيعات يوم <span id="salesDateLabel"></span></h2>
+    <div id="salesList"></div>
+    <div class="total-row" id="salesTotalRow" style="display:none"><span>إجمالي اليوم</span><span id="salesTotal"></span></div>
+  </div>
+</section>
+
+<!-- ========== EXPENSES ========== -->
+<section class="screen" id="scr-expenses">
+  <div class="card">
+    <h2>💸 تسجيل مصروف</h2>
+    <label>اسم المصروف</label>
+    <input id="e-name" list="expenseNames" placeholder="مثال: إيجار">
+    <datalist id="expenseNames">
+      <option value="إيجار"><option value="كهرباء"><option value="مياه"><option value="مرتبات عمال"><option value="نقل ومواصلات"><option value="تليفون وإنترنت"><option value="أكياس ومستلزمات"><option value="صيانة"><option value="أخرى">
+    </datalist>
+    <div class="row">
+      <div><label>المبلغ (جنيه)</label><input id="e-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+      <div><label>التاريخ</label><input id="e-date" type="date"></div>
+    </div>
+    <button class="btn" onclick="addExpense()">تسجيل المصروف</button>
+  </div>
+  <div class="card">
+    <h2>💸 مصاريف الشهر</h2>
+    <div id="expensesList"></div>
+    <div class="total-row" id="expTotalRow" style="display:none"><span>إجمالي مصاريف الشهر</span><span id="expTotal"></span></div>
+  </div>
+</section>
+
+<!-- ========== REPORTS ========== -->
+<section class="screen" id="scr-reports">
+  <div class="card">
+    <h2>📊 تقرير شهري</h2>
+    <label>اختار الشهر</label>
+    <input id="r-month" type="month" onchange="renderReports()">
+    <div class="grid2" style="margin-top:10px">
+      <div class="stat"><div class="v" id="r-sales">0</div><div class="l">إجمالي المبيعات</div></div>
+      <div class="stat"><div class="v" id="r-profit">0</div><div class="l">ربح المبيعات</div></div>
+      <div class="stat"><div class="v" id="r-exp">0</div><div class="l">إجمالي المصاريف</div></div>
+      <div class="stat big"><div class="v" id="r-net">0</div><div class="l">صافي الربح بعد المصاريف</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>📅 تقرير يومي</h2>
+    <label>اختار اليوم</label>
+    <input id="r-day" type="date" onchange="renderReports()">
+    <div class="grid2" style="margin-top:10px">
+      <div class="stat"><div class="v" id="d-sales">0</div><div class="l">مبيعات اليوم</div></div>
+      <div class="stat"><div class="v" id="d-profit">0</div><div class="l">ربح اليوم</div></div>
+      <div class="stat"><div class="v" id="d-exp">0</div><div class="l">مصاريف اليوم</div></div>
+      <div class="stat big"><div class="v" id="d-net">0</div><div class="l">صافي اليوم</div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>🗂️ مبيعات وأرباح الأقسام في الشهر</h2>
+    <div id="catReport"></div>
+  </div>
+  <div class="card">
+    <h2>🏆 أنشط الأصناف في الشهر</h2>
+    <div id="topItems"></div>
+  </div>
+</section>
+
+<!-- ========== PRICE LIST ========== -->
+<section class="screen" id="scr-pricelist">
+  <div class="card">
+    <h2>📋 قائمة أسعار / عروض</h2>
+    <label>عنوان الرسالة</label>
+    <input id="pl-title" value="أسعار محل الريان" oninput="buildPriceMsg()">
+    <div class="row">
+      <div><label>القسم</label><select id="pl-fcat" onchange="renderPriceList()"><option value="">كل الأقسام</option></select></div>
+      <div><label>الماركة</label><select id="pl-fbrand" onchange="renderPriceList()"><option value="">كل الماركات</option></select></div>
+    </div>
+    <div style="margin-top:8px">
+      <button class="icon-btn" onclick="plAll(true)">تحديد الكل</button>
+      <button class="icon-btn" onclick="plAll(false)">إلغاء التحديد</button>
+    </div>
+    <div id="pl-items"></div>
+  </div>
+  <div class="card">
+    <h2>👀 معاينة الرسالة</h2>
+    <textarea id="pl-preview" readonly></textarea>
+    <button class="btn green" onclick="sendWhatsApp()">📤 إرسال على واتساب</button>
+    <button class="btn light" onclick="copyPriceMsg()">📄 نسخ الرسالة</button>
+  </div>
+</section>
+
+</main>
+
+<nav>
+  <button class="active" data-s="home" onclick="go('home')"><span class="ic">🏠</span>الرئيسية</button>
+  <button data-s="items" onclick="go('items')"><span class="ic">📦</span>الأصناف</button>
+  <button data-s="sale" onclick="go('sale')"><span class="ic">🧾</span>بيع</button>
+  <button data-s="expenses" onclick="go('expenses')"><span class="ic">💸</span>مصاريف</button>
+  <button data-s="reports" onclick="go('reports')"><span class="ic">📊</span>تقارير</button>
+</nav>
+
+<div id="toast"></div>
+
+<script>
+const KEY='elrayyan_shop_v1';
+const DEFAULT_CATS=['سوائل','ورقيات','عبوات التعبئة والتغليف','مستحضرات تجميل وكوزماتيكس','منظفات'];
+let db={items:[],sales:[],expenses:[],cats:DEFAULT_CATS.slice()};
+let editItemId=null;
+
+function migrate(){
+  if(!Array.isArray(db.cats))db.cats=DEFAULT_CATS.slice();
+  (db.items||[]).forEach(i=>{if(i.cat==null)i.cat='';if(i.brand==null)i.brand='';});
+}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.items)db=d;}catch(e){}migrate();}
+function brandsUsed(){const s=[];db.items.forEach(i=>{if(i.brand&&s.indexOf(i.brand)<0)s.push(i.brand);});return s.sort();}
+function fillBrandInputs(){document.getElementById('brandList').innerHTML=brandsUsed().map(b=>'<option value="'+esc(b)+'">').join('');}
+function fillItemFormCats(){
+  const sel=document.getElementById('it-cat');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">بدون قسم</option>'+db.cats.map(c=>'<option value="'+esc(c)+'"'+(c===cur?' selected':'')+'>'+esc(c)+'</option>').join('');
+}
+function renderCats(){
+  const el=document.getElementById('catsList');
+  if(!db.cats.length){el.innerHTML='<div class="empty">لا توجد أقسام.</div>';return;}
+  el.innerHTML=db.cats.map((c,ix)=>{
+    const n=db.items.filter(i=>i.cat===c).length;
+    return '<div class="list-item"><div class="info"><div class="name">'+esc(c)+'</div>'+
+    '<div class="sub">'+n+' صنف</div></div>'+
+    '<button class="icon-btn" onclick="renameCat('+ix+')">✏️</button>'+
+    '<button class="icon-btn del" onclick="delCat('+ix+')">🗑️</button></div>';
+  }).join('');
+}
+function addCat(){
+  const v=document.getElementById('cat-new').value.trim();
+  if(!v){toast('اكتب اسم القسم');return;}
+  if(db.cats.indexOf(v)>=0){toast('القسم موجود بالفعل');return;}
+  db.cats.push(v);save();document.getElementById('cat-new').value='';
+  refreshMeta();toast('تم إضافة القسم ✓');
+}
+function renameCat(ix){
+  const old=db.cats[ix];if(old==null)return;
+  const v=prompt('تعديل اسم القسم:',old);if(v==null)return;
+  const nv=v.trim();if(!nv||nv===old)return;
+  if(db.cats.indexOf(nv)>=0){toast('في قسم بنفس الاسم');return;}
+  db.cats[ix]=nv;
+  db.items.forEach(i=>{if(i.cat===old)i.cat=nv;});
+  save();refreshMeta();toast('تم تعديل القسم ✓');
+}
+function delCat(ix){
+  const c=db.cats[ix];if(c==null)return;
+  const n=db.items.filter(i=>i.cat===c).length;
+  if(!confirm('حذف قسم "'+c+'"؟'+(n?' '+n+' صنف هيبقوا بدون قسم.':'')+' المبيعات القديمة بتفضل متسجلة.'))return;
+  db.cats.splice(ix,1);
+  db.items.forEach(i=>{if(i.cat===c)i.cat='';});
+  save();refreshMeta();toast('تم حذف القسم');
+}
+function refreshMeta(){renderCats();fillItemFormCats();fillBrandInputs();renderItems();renderSaleForm();}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function monthStr(){return todayStr().slice(0,7);}
+function fmt(n){n=Math.round((+n||0)*100)/100;return (n%1===0?n.toLocaleString('en-US'):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.opacity=1;setTimeout(()=>t.style.opacity=0,1800);}
+
+function go(s){
+  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+  document.getElementById('scr-'+s).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.s===s));
+  if(s==='home')renderHome();
+  if(s==='items'){fillItemFormCats();fillBrandInputs();renderCats();renderItems();}
+  if(s==='sale'){renderSaleForm();renderSales();}
+  if(s==='expenses')renderExpenses();
+  if(s==='reports')renderReports();
+  if(s==='pricelist')renderPriceList();
+  window.scrollTo(0,0);
+}
+
+/* ---------- ITEMS ---------- */
+function saveItem(){
+  const name=document.getElementById('it-name').value.trim();
+  const buy=+document.getElementById('it-buy').value||0;
+  const sell=+document.getElementById('it-sell').value||0;
+  const cat=document.getElementById('it-cat').value;
+  const brand=document.getElementById('it-brand').value.trim();
+  if(!name){toast('اكتب اسم الصنف');return;}
+  if(editItemId){
+    const it=db.items.find(i=>i.id===editItemId);
+    if(it){it.name=name;it.buy=buy;it.sell=sell;it.cat=cat;it.brand=brand;}
+    toast('تم تعديل الصنف');
+  }else{
+    db.items.push({id:uid(),name,buy,sell,cat,brand});
+    toast('تم حفظ الصنف');
+  }
+  save();resetItemForm();fillBrandInputs();renderItems();
+}
+function resetItemForm(){
+  editItemId=null;
+  document.getElementById('it-name').value='';
+  document.getElementById('it-buy').value='';
+  document.getElementById('it-sell').value='';
+  document.getElementById('it-cat').value='';
+  document.getElementById('it-brand').value='';
+  document.getElementById('itemFormTitle').textContent='📦 إضافة صنف';
+  document.getElementById('it-save').textContent='حفظ الصنف';
+  document.getElementById('it-cancel').style.display='none';
+}
+function editItem(id){
+  const it=db.items.find(i=>i.id===id);if(!it)return;
+  editItemId=id;
+  fillItemFormCats();
+  document.getElementById('it-name').value=it.name;
+  document.getElementById('it-buy').value=it.buy||'';
+  document.getElementById('it-sell').value=it.sell||'';
+  document.getElementById('it-cat').value=it.cat||'';
+  document.getElementById('it-brand').value=it.brand||'';
+  document.getElementById('itemFormTitle').textContent='✏️ تعديل صنف';
+  document.getElementById('it-save').textContent='حفظ التعديل';
+  document.getElementById('it-cancel').style.display='block';
+  window.scrollTo(0,0);
+}
+function delItem(id){
+  if(!confirm('حذف الصنف؟ المبيعات القديمة بتاعته هتفضل متسجلة.'))return;
+  db.items=db.items.filter(i=>i.id!==id);save();renderItems();toast('تم الحذف');
+}
+function renderItems(){
+  const q=(document.getElementById('itemSearch').value||'').trim();
+  const list=db.items.filter(i=>!q||i.name.includes(q));
+  document.getElementById('itemsCount').textContent=db.items.length;
+  const el=document.getElementById('itemsList');
+  if(!list.length){el.innerHTML='<div class="empty">لا توجد أصناف بعد. أضف أول صنف من الفورم فوق.</div>';return;}
+  el.innerHTML=list.map(i=>
+    '<div class="list-item"><div class="info"><div class="name">'+esc(i.name)+'</div>'+
+    '<div class="sub">'+(i.cat?esc(i.cat)+' | ':'')+(i.brand?esc(i.brand)+' | ':'')+'شراء: '+fmt(i.buy)+' | بيع: '+fmt(i.sell)+' | ربح القطعة: '+fmt(i.sell-i.buy)+'</div></div>'+
+    '<button class="icon-btn" onclick="editItem(\''+i.id+'\')">✏️</button>'+
+    '<button class="icon-btn del" onclick="delItem(\''+i.id+'\')">🗑️</button></div>').join('');
+}
+
+/* ---------- SALES ---------- */
+function renderSaleForm(){
+  const fc=document.getElementById('s-fcat'),fb=document.getElementById('s-fbrand');
+  const fcv=fc.value,fbv=fb.value;
+  fc.innerHTML='<option value="">كل الأقسام</option>'+db.cats.map(c=>'<option value="'+esc(c)+'"'+(c===fcv?' selected':'')+'>'+esc(c)+'</option>').join('');
+  const bs=brandsUsed();
+  fb.innerHTML='<option value="">كل الماركات</option>'+bs.map(b=>'<option value="'+esc(b)+'"'+(b===fbv?' selected':'')+'>'+esc(b)+'</option>').join('');
+  const list=db.items.filter(i=>(!fc.value||i.cat===fc.value)&&(!fb.value||i.brand===fb.value));
+  const sel=document.getElementById('s-item');
+  const cur=sel.value;
+  sel.innerHTML='<option value="">اختار صنف...</option>'+list.map(i=>'<option value="'+i.id+'">'+esc(i.name)+(i.brand?' ('+esc(i.brand)+')':'')+'</option>').join('');
+  if(cur&&list.some(i=>i.id===cur))sel.value=cur;
+  if(!document.getElementById('s-date').value)document.getElementById('s-date').value=todayStr();
+}
+function saleItemPicked(){
+  const it=db.items.find(i=>i.id===document.getElementById('s-item').value);
+  if(it)document.getElementById('s-price').value=it.sell||'';
+}
+function addSale(){
+  const it=db.items.find(i=>i.id===document.getElementById('s-item').value);
+  const qty=+document.getElementById('s-qty').value||0;
+  const price=+document.getElementById('s-price').value||0;
+  const date=document.getElementById('s-date').value||todayStr();
+  if(!it){toast('اختار الصنف');return;}
+  if(qty<=0){toast('اكتب الكمية');return;}
+  db.sales.push({id:uid(),itemId:it.id,name:it.name,qty,price,buy:it.buy,cat:it.cat||'',brand:it.brand||'',date,ts:Date.now()});
+  save();
+  document.getElementById('s-qty').value=1;
+  toast('تم تسجيل البيع ✓');
+  renderSales();
+}
+function delSale(id){db.sales=db.sales.filter(s=>s.id!==id);save();renderSales();toast('تم حذف العملية');}
+function renderSales(){
+  const date=document.getElementById('s-date').value||todayStr();
+  document.getElementById('salesDateLabel').textContent=date;
+  const list=db.sales.filter(s=>s.date===date).sort((a,b)=>b.ts-a.ts);
+  const el=document.getElementById('salesList');
+  if(!list.length){el.innerHTML='<div class="empty">لا توجد مبيعات في هذا اليوم.</div>';document.getElementById('salesTotalRow').style.display='none';return;}
+  let total=0;
+  el.innerHTML=list.map(s=>{total+=s.qty*s.price;
+    return '<div class="list-item"><div class="info"><div class="name">'+esc(s.name)+' × '+fmt(s.qty)+'</div>'+
+    '<div class="sub">'+fmt(s.qty*s.price)+' جنيه (ربح: '+fmt((s.price-s.buy)*s.qty)+')</div></div>'+
+    '<button class="icon-btn del" onclick="delSale(\''+s.id+'\')">🗑️</button></div>';}).join('');
+  document.getElementById('salesTotalRow').style.display='flex';
+  document.getElementById('salesTotal').textContent=fmt(total)+' جنيه';
+}
+
+/* ---------- EXPENSES ---------- */
+function addExpense(){
+  const name=document.getElementById('e-name').value.trim();
+  const amount=+document.getElementById('e-amount').value||0;
+  const date=document.getElementById('e-date').value||todayStr();
+  if(!name){toast('اكتب اسم المصروف');return;}
+  if(amount<=0){toast('اكتب المبلغ');return;}
+  db.expenses.push({id:uid(),name,amount,date,ts:Date.now()});
+  save();
+  document.getElementById('e-name').value='';document.getElementById('e-amount').value='';
+  toast('تم تسجيل المصروف ✓');
+  renderExpenses();
+}
+function delExpense(id){db.expenses=db.expenses.filter(e=>e.id!==id);save();renderExpenses();toast('تم حذف المصروف');}
+function renderExpenses(){
+  if(!document.getElementById('e-date').value)document.getElementById('e-date').value=todayStr();
+  const m=monthStr();
+  const list=db.expenses.filter(e=>e.date.slice(0,7)===m).sort((a,b)=>b.ts-a.ts);
+  const el=document.getElementById('expensesList');
+  if(!list.length){el.innerHTML='<div class="empty">لا توجد مصاريف مسجلة هذا الشهر.</div>';document.getElementById('expTotalRow').style.display='none';return;}
+  let total=0;
+  el.innerHTML=list.map(e=>{total+=e.amount;
+    return '<div class="list-item"><div class="info"><div class="name">'+esc(e.name)+'</div>'+
+    '<div class="sub">'+e.date+' — '+fmt(e.amount)+' جنيه</div></div>'+
+    '<button class="icon-btn del" onclick="delExpense(\''+e.id+'\')">🗑️</button></div>';}).join('');
+  document.getElementById('expTotalRow').style.display='flex';
+  document.getElementById('expTotal').textContent=fmt(total)+' جنيه';
+}
+
+/* ---------- CALC ---------- */
+function sums(date){
+  const s=db.sales.filter(x=>x.date===date);
+  const sales=s.reduce((t,x)=>t+x.qty*x.price,0);
+  const profit=s.reduce((t,x)=>t+(x.price-x.buy)*x.qty,0);
+  const exp=db.expenses.filter(x=>x.date===date).reduce((t,x)=>t+x.amount,0);
+  return {sales,profit,exp,net:profit-exp};
+}
+function monthSums(m){
+  const s=db.sales.filter(x=>x.date.slice(0,7)===m);
+  const sales=s.reduce((t,x)=>t+x.qty*x.price,0);
+  const profit=s.reduce((t,x)=>t+(x.price-x.buy)*x.qty,0);
+  const exp=db.expenses.filter(x=>x.date.slice(0,7)===m).reduce((t,x)=>t+x.amount,0);
+  return {sales,profit,exp,net:profit-exp};
+}
+function renderHome(){
+  const t=sums(todayStr()),m=monthSums(monthStr());
+  document.getElementById('h-todaySales').textContent=fmt(t.sales);
+  document.getElementById('h-todayProfit').textContent=fmt(t.profit);
+  document.getElementById('h-monthSales').textContent=fmt(m.sales);
+  document.getElementById('h-monthProfit').textContent=fmt(m.profit);
+  document.getElementById('h-net').textContent=fmt(m.net);
+}
+function renderReports(){
+  if(!document.getElementById('r-month').value)document.getElementById('r-month').value=monthStr();
+  if(!document.getElementById('r-day').value)document.getElementById('r-day').value=todayStr();
+  const m=monthSums(document.getElementById('r-month').value);
+  document.getElementById('r-sales').textContent=fmt(m.sales);
+  document.getElementById('r-profit').textContent=fmt(m.profit);
+  document.getElementById('r-exp').textContent=fmt(m.exp);
+  document.getElementById('r-net').textContent=fmt(m.net);
+  const d=sums(document.getElementById('r-day').value);
+  document.getElementById('d-sales').textContent=fmt(d.sales);
+  document.getElementById('d-profit').textContent=fmt(d.profit);
+  document.getElementById('d-exp').textContent=fmt(d.exp);
+  document.getElementById('d-net').textContent=fmt(d.net);
+  const mm=document.getElementById('r-month').value;
+  const agg={};
+  db.sales.filter(x=>x.date.slice(0,7)===mm).forEach(x=>{
+    if(!agg[x.name])agg[x.name]={qty:0,total:0};
+    agg[x.name].qty+=x.qty;agg[x.name].total+=x.qty*x.price;
+  });
+  const cagg={};
+  db.sales.filter(x=>x.date.slice(0,7)===mm).forEach(x=>{
+    const c=x.cat||'بدون قسم';
+    if(!cagg[c])cagg[c]={sales:0,profit:0};
+    cagg[c].sales+=x.qty*x.price;cagg[c].profit+=(x.price-x.buy)*x.qty;
+  });
+  const crows=Object.entries(cagg).sort((a,b)=>b[1].profit-a[1].profit);
+  document.getElementById('catReport').innerHTML=crows.length?
+    '<table><tr><th>القسم</th><th>المبيعات</th><th>الربح</th></tr>'+
+    crows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+fmt(r[1].sales)+'</td><td>'+fmt(r[1].profit)+'</td></tr>').join('')+'</table>'
+    :'<div class="empty">لا توجد مبيعات في هذا الشهر.</div>';
+  const rows=Object.entries(agg).sort((a,b)=>b[1].total-a[1].total).slice(0,10);
+  document.getElementById('topItems').innerHTML=rows.length?
+    '<table><tr><th>الصنف</th><th>الكمية</th><th>المبيعات</th></tr>'+
+    rows.map(r=>'<tr><td>'+esc(r[0])+'</td><td>'+fmt(r[1].qty)+'</td><td>'+fmt(r[1].total)+'</td></tr>').join('')+'</table>'
+    :'<div class="empty">لا توجد مبيعات في هذا الشهر.</div>';
+}
+
+/* ---------- PRICE LIST / WHATSAPP ---------- */
+function renderPriceList(){
+  const fc=document.getElementById('pl-fcat'),fb=document.getElementById('pl-fbrand');
+  const fcv=fc.value,fbv=fb.value;
+  fc.innerHTML='<option value="">كل الأقسام</option>'+db.cats.map(c=>'<option value="'+esc(c)+'"'+(c===fcv?' selected':'')+'>'+esc(c)+'</option>').join('');
+  const bs=brandsUsed();
+  fb.innerHTML='<option value="">كل الماركات</option>'+bs.map(b=>'<option value="'+esc(b)+'"'+(b===fbv?' selected':'')+'>'+esc(b)+'</option>').join('');
+  const list=db.items.filter(i=>(!fc.value||i.cat===fc.value)&&(!fb.value||i.brand===fb.value));
+  const el=document.getElementById('pl-items');
+  if(!list.length){el.innerHTML='<div class="empty">لا توجد أصناف مطابقة. أضف أصنافك من شاشة الأصناف أو غيّر الفلتر.</div>';document.getElementById('pl-preview').value='';return;}
+  el.innerHTML=list.map(i=>
+    '<label class="chk"><input type="checkbox" class="pl-chk" value="'+i.id+'" checked onchange="buildPriceMsg()">'+
+    '<span>'+esc(i.name)+(i.brand?' <small style="color:#999">('+esc(i.brand)+')</small>':'')+'</span><span class="p">'+fmt(i.sell)+' ج</span></label>').join('');
+  buildPriceMsg();
+}
+function plAll(v){document.querySelectorAll('.pl-chk').forEach(c=>c.checked=v);buildPriceMsg();}
+function buildPriceMsg(){
+  const title=document.getElementById('pl-title').value.trim()||'أسعار محل الريان';
+  const picked=[...document.querySelectorAll('.pl-chk:checked')].map(c=>db.items.find(i=>i.id===c.value)).filter(Boolean);
+  let msg='🏪 *'+title+'*\n━━━━━━━━━━━━\n';
+  picked.forEach(i=>{msg+='▪️ '+i.name+'\n    السعر: '+fmt(i.sell)+' جنيه\n';});
+  msg+='━━━━━━━━━━━━\n📍 محل الريان - متوفر الآن\nللطلب أو الاستفسار رد على الرسالة 🌹';
+  document.getElementById('pl-preview').value=msg;
+}
+function sendWhatsApp(){
+  const msg=document.getElementById('pl-preview').value;
+  if(!msg||msg.indexOf('▪️')<0){toast('حدد صنف واحد على الأقل');return;}
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function copyPriceMsg(){
+  const ta=document.getElementById('pl-preview');
+  ta.select();
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(()=>toast('تم النسخ ✓'));}
+  else{document.execCommand('copy');toast('تم النسخ ✓');}
+}
+
+/* ---------- BACKUP / RESTORE ---------- */
+function backupNow(){
+  const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='elrayyan-backup-'+todayStr()+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  toast('تم حفظ النسخة الاحتياطية ✓');
+}
+function restoreNow(input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=function(){
+    try{
+      const d=JSON.parse(r.result);
+      if(!d||!Array.isArray(d.items)||!Array.isArray(d.sales)||!Array.isArray(d.expenses))throw 0;
+      if(!confirm('استرجاع النسخة هيستبدل كل البيانات الحالية ('+d.items.length+' صنف، '+d.sales.length+' عملية بيع، '+d.expenses.length+' مصروف). متأكد؟'))return;
+      db=d;migrate();save();
+      renderHome();
+      toast('تم الاسترجاع ✓');
+      alert('تم استرجاع النسخة بنجاح ✓');
+    }catch(e){alert('الملف ده مش نسخة احتياطية صحيحة.');}
+    input.value='';
+  };
+  r.readAsText(f);
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+/* ---------- INIT ---------- */
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+load();
+document.getElementById('dateLine').textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+document.getElementById('s-date').value=todayStr();
+document.getElementById('e-date').value=todayStr();
+fillItemFormCats();fillBrandInputs();renderCats();
+renderHome();
+</script>
+</body>
+</html>
